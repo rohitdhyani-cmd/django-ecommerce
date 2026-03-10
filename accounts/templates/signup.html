@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | QUICKCART</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    {% if registered %}
+    <meta http-equiv="refresh" content="3;url={% url 'login' %}" />
+    {% endif %}
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e90ff, #8a2be2, #ff1493);
+            min-height: 100vh;
+            display: flex;
+            align-items: center; /* Vertical Center */
+            justify-content: center; /* Horizontal Center */
+            padding: 20px;
+        }
+
+        .signup-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-width: 1000px;
+            width: 100%;
+            display: flex; /* Flexbox for equal height columns */
+        }
+
+        .illustration-side {
+            background: #f8f9fa;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Image ko vertical center rakhega */
+            align-items: center;
+            border-right: 1px solid #eee;
+        }
+
+        .illustration-side img {
+            max-width: 100%;
+            height: auto;
+            transform: scale(1.1); /* Image thodi badi dikhegi */
+        }
+
+        .form-side {
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            background-color: #fdfdfd;
+            font-size: 0.9rem;
+        }
+
+        .btn-register {
+            background: linear-gradient(to right, #8a2be2, #ff1493);
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="signup-container row g-0">
+    <div class="col-lg-5 illustration-side d-none d-lg-flex text-center">
+        <img src="https://cdni.iconscout.com/illustration/premium/thumb/online-shopping-illustration-download-in-svg-png-gif-file-formats--e-commerce-digital-marketing-pack-business-illustrations-4712015.png" alt="Illustration">
+        <div class="mt-4">
+            <h3 class="fw-bold text-dark mb-1">Join QUICKCART</h3>
+            <p class="text-muted small">Create an account to start your <br>premium shopping journey.</p>
+        </div>
+    </div>
+
+    <div class="col-lg-7 form-side">
+        {% if registered %}
+            <div class="text-center">
+                <div class="mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="green" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                    </svg>
+                </div>
+                <h3 class="fw-bold">Success!</h3>
+                <p class="text-muted">Registered Successfully. Redirecting...</p>
+            </div>
+        {% else %}
+            <h2 class="fw-bold mb-4">Create Account</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row g-3"> <div class="col-md-6">
+                        <label class="form-label small fw-bold">Username</label>
+                        <input type="text" class="form-control" name="username" placeholder="johndoe123" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Email</label>
+                        <input type="email" class="form-control" name="email" placeholder="name@ex.com" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Phone</label>
+                        <input type="tel" class="form-control" name="phone" placeholder="+91..." required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">D.O.B</label>
+                        <input type="date" class="form-control" name="dob" required>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label small fw-bold">Gender</label>
+                        <select class="form-select form-control" name="gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Password</label>
+                        <input type="password" class="form-control" name="password" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Confirm</label>
+                        <input type="password" class="form-control" name="confirm_password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-register btn-lg w-100 mt-4">Register Now</button>
+            </form>
+            <p class="text-center mt-3 small text-muted">
+                Already have an account? <a href="{% url 'login' %}" class="fw-bold text-decoration-none" style="color:#8a2be2;">Login</a>
+            </p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
